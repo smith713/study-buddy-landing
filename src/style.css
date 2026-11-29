@@ -616,3 +616,8 @@
 @media(max-width:700px){
  .certification-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
 }
+
+/* Footer support and privacy links */
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:13px}
+.footer-inner .footer-links a{color:#bdadff;text-decoration:underline;text-underline-offset:3px}
+.footer-inner .footer-links a:hover{color:#68ebd2}
