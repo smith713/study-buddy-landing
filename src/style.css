@@ -647,3 +647,26 @@
 .hx-c3{right:4%;bottom:0;background:#5b3fd6;color:#fff}.hx-c3 small{color:#e0dbff}
 @media(max-width:980px){.hx{--s:.86}}
 @media(max-width:700px){.hx{--s:.58;margin:10px 0 20px}}
+
+/* How it works: phone carousel */
+.hc{position:relative;outline:none;user-select:none;overflow-x:clip;overflow-y:visible;padding-top:6px}
+.hc:focus-visible{outline:2px solid #9f87ff;outline-offset:8px;border-radius:24px}
+.hc-stage{position:relative;height:500px;touch-action:pan-y}
+.hc-stage::before{content:"";position:absolute;left:50%;top:46%;width:420px;height:420px;transform:translate(-50%,-50%);background:radial-gradient(circle,#6a4be04d,transparent 65%);pointer-events:none}
+.hc-phone{position:absolute;left:50%;top:0;width:224px;height:484px;padding:8px;border:0;background:#07090e;border-radius:38px;box-shadow:0 0 0 3px #2a3147,0 0 0 4.5px #8a93a8,0 30px 60px #000a;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s;cursor:pointer;transform-origin:50% 60%}
+.hc-phone.is-active{cursor:default}
+.hc-screen{display:block;width:100%;height:100%;border-radius:31px;overflow:hidden;background:linear-gradient(90deg,#2b2266,#17284a);padding-top:26px}
+.hc-screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+.hc-island{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:62px;height:18px;border-radius:12px;background:#05070a;z-index:2}
+.hc-caption{text-align:center;margin:18px auto 0;max-width:380px;min-height:92px}
+.hc-step{font-size:11px;font-weight:700;letter-spacing:2.5px;color:#68ebd2}
+.hc-caption h3{font-family:Outfit,sans-serif;font-size:22px;margin:6px 0 4px;color:#f4f5ff}
+.hc-caption p{color:#9faac2;font-size:14px;line-height:1.55;margin:0}
+.hc-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.hc-arrow{width:44px;height:44px;border-radius:50%;border:1px solid #3a4566;background:#151d33;color:#e6e9f8;display:flex;align-items:center;justify-content:center}
+.hc-arrow:hover{border-color:#9f87ff;color:#fff}
+.hc-dots{display:flex;gap:10px}
+.hc-dots button{width:10px;height:10px;border-radius:10px;border:0;padding:0;background:#3b4566;transition:width .3s,background .3s}
+.hc-dots button.active{width:28px;background:linear-gradient(90deg,#9f87ff,#68ebd2)}
+@media(prefers-reduced-motion:reduce){.hc-phone{transition:none}}
+@media(max-width:700px){.hc-stage{height:440px}.hc-phone{width:196px;height:424px}}
