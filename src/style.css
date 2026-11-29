@@ -605,3 +605,14 @@
 
 /* Borderless benefit slider cards. */
 .features-section .feature-slides .feature-card{border:0}
+
+/* Five certification paths: three across, last two centered. */
+@media(min-width:701px){
+ .certification-grid{grid-template-columns:repeat(6,minmax(0,1fr));max-width:1040px}
+ .certification-card{grid-column:span 2}
+ .certification-card:nth-child(4){grid-column:2/span 2}
+ .certification-card:nth-child(5){grid-column:4/span 2}
+}
+@media(max-width:700px){
+ .certification-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+}
