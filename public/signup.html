@@ -838,7 +838,7 @@
 
               <div class="ml-form-embedSubmit">
                 
-                  <button type="submit" class="primary">Notify me at launch →</button>
+                  <button type="submit" class="primary">Subscribe →</button>
                 
                 <button disabled="disabled" style="display: none;" type="button" class="loading">
                   <div class="ml-form-embedSubmitLoad"></div>
@@ -856,7 +856,7 @@
             <div class="ml-form-successContent">
               
                 <h4 style="color:#f4f5ff !important">You're on the list! 🎉</h4>
-                <p style="color:#c4c9e3 !important">Thanks for joining Study Buddy Updates! <br>You'll hear from us about our iPhone launch, <br>new certification courses, and exciting new features.</p>
+                <p style="color:#c4c9e3 !important">Thanks for subscribing! You'll hear from us about new courses, features, and study tips.</p>
               
             </div>
 
@@ -882,44 +882,42 @@
         <script>
             fetch("https://assets.mailerlite.com/jsonp/2763064/forms/203050953599878816/takel")
         </script><style>
-html,body{margin:0;background:#090d1a;color:#f4f5ff;font-family:Arial,sans-serif}
-*{box-sizing:border-box}
-#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper{width:100%;max-width:440px;background:#090d1a}
-#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody,#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody{padding:12px 0}
-#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent h4,#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p{color:#f4f5ff}
-</style><script>
-// Keep the provider form separate from landing-page URL parameters.
-const email = document.querySelector('input[type="email"]');
-email.defaultValue = ''; email.value = '';
-window.addEventListener('pageshow', () => {email.value = '';});
-const reportHeight = () => parent.postMessage({type:'studybuddy-form-height',height:Math.ceil(document.body.getBoundingClientRect().height)+8},location.origin);
-new ResizeObserver(reportHeight).observe(document.body);
-reportHeight();
-</script><style>
-/* Use the outer page viewport, not the narrower embedded form width. */
-html.mobile-page #mlb2-47956769 .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent{text-align:center;margin-bottom:0}
-html.mobile-page #mlb2-47956769 .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent h4{text-align:center;line-height:1.15;margin:0 0 8px}
-html.mobile-page #mlb2-47956769 .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p{text-align:center;line-height:1.3;margin:0 auto;max-width:34ch}
-html.mobile-page #mlb2-47956769 .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p br{display:none}
+/* Study Buddy look for the MailerLite form. Loaded after MailerLite's CSS so these rules win. */
+:root { color-scheme: dark; }
+html, body { margin: 0; background: transparent; color: #f3f5ff; font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+#mlb2-47956769.ml-form-embedContainer * { font-family: inherit !important; }
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper { width: 100% !important; max-width: none !important; background: transparent !important; }
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody,
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody { padding: 4px 0 !important; }
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input {
+  height: 54px; padding: 0 16px !important; border: 1px solid rgb(255 255 255 / 0.18) !important;
+  border-radius: 14px !important; background: rgb(255 255 255 / 0.06) !important; font-size: 16px !important;
+}
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input:focus { border-color: #a07fff !important; outline: none; }
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description p { color: #a7b1c8 !important; font-size: 13px !important; }
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button {
+  height: 54px; border-radius: 14px !important; font-size: 16px !important; font-weight: 700 !important;
+}
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent { width: 100% !important; margin: 0 auto !important; text-align: center !important; }
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent h4,
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p { color: #f3f5ff !important; text-align: center !important; }
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p br { display: none; }
 </style>
 <script>
-const outerMobileViewport = window.parent.matchMedia('(max-width:700px)');
-const syncMobileForm = () => document.documentElement.classList.toggle('mobile-page',outerMobileViewport.matches);
-syncMobileForm();
-outerMobileViewport.addEventListener('change',syncMobileForm);
+// Start with an empty email field, even when the browser restores the page.
+const email = document.querySelector('input[type="email"]');
+email.defaultValue = "";
+email.value = "";
+window.addEventListener("pageshow", () => (email.value = ""));
+
+// Tell the landing page how tall the form is, so the iframe never scrolls.
+const reportHeight = () =>
+  parent.postMessage(
+    { type: "studybuddy-form-height", height: Math.ceil(document.body.getBoundingClientRect().height) + 8 },
+    location.origin,
+  );
+new ResizeObserver(reportHeight).observe(document.body);
+reportHeight();
 </script>
-<style>
-html.mobile-page #mlb2-47956769 .ml-form-embedWrapper .ml-form-successBody{min-height:212px;padding:16px 8px;align-content:center;text-align:center}
-html.mobile-page #mlb2-47956769 .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent{width:100%;margin:0 auto;text-align:center}
-</style><style>
-html.mobile-page #mlb2-47956769 .ml-form-embedWrapper .ml-form-embedBody{padding:12px 8px}
-html.mobile-page #mlb2-47956769 .ml-form-embedWrapper .ml-form-embedBody form{width:100%;margin:0 auto}
-html.mobile-page #mlb2-47956769 .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow{text-align:left}
-</style><style>
-/* Center the opt-in success message on every screen size. */
-#mlb2-47956769 .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent{width:100%!important;margin:0 auto!important;text-align:center!important}
-#mlb2-47956769 .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent h4{text-align:center!important}
-#mlb2-47956769 .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p,
-#mlb2-47956769 .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p:last-child{text-align:center!important;margin-left:auto!important;margin-right:auto!important;max-width:36ch}
-</style>
 </body></html>
