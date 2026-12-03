@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { image } from "../config.js";
-import { howSlides, steps } from "../data/howItWorks.js";
+import { howSlides } from "../data/howItWorks.js";
 import { AppStoreBadge } from "./AppStoreBadge.jsx";
 
 const SWIPE_DISTANCE = 40;
@@ -112,10 +112,10 @@ export function HowItWorks() {
             Whether you have five minutes or a full study session, Study Buddy helps you make the most of it.
           </p>
           <ol className="steps">
-            {steps.map((step) => (
-              <li key={step.number}>
+            {howSlides.map((step) => (
+              <li key={step.step}>
                 <span className="step-number" aria-hidden="true">
-                  {step.number}
+                  {step.step}
                 </span>
                 <div>
                   <h3>{step.title}</h3>

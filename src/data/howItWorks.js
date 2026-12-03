@@ -1,4 +1,4 @@
-/** Screens shown in the How it works phone carousel. `step` matches the numbered list beside it. */
+/** How it works: one carousel screen per step, numbered in order. The list beside the carousel uses the same steps. */
 export const howSlides = [
   {
     image: "how-courses.jpg",
@@ -16,37 +16,23 @@ export const howSlides = [
   },
   {
     image: "how-practice.jpg",
-    step: "02",
+    step: "03",
     title: "Practice your way",
     text: "Quick quizzes, domain drills, Smart Review, and timed simulators.",
     alt: "Study Buddy Practice screen with adaptive practice and the A+ full simulator",
   },
   {
     image: "how-resources.jpg",
-    step: "02",
+    step: "04",
     title: "Review in minutes",
     text: "Flashcards, quick references, a glossary, and free study links.",
     alt: "Study Buddy Resources screen with flashcards, quick references, and course glossary",
   },
   {
     image: "how-progress.jpg",
-    step: "03",
+    step: "05",
     title: "Track your growth",
     text: "See your score trend and mastery map, then choose what’s next.",
     alt: "Study Buddy Progress screen with timed exam score trend and best score",
-  },
-];
-
-export const steps = [
-  { number: "01", title: "Pick your certification", text: "Choose a course that fits your goals." },
-  {
-    number: "02",
-    title: "Learn and practice",
-    text: "Read lessons, take quizzes, try daily challenges, and rehearse with timed exams.",
-  },
-  {
-    number: "03",
-    title: "Track your growth",
-    text: "Use your mastery map and score trend to decide what to study next.",
   },
 ];
