@@ -552,6 +552,15 @@
 }
 
 @media (max-width: 860px) {
+  /* Small screens: section titles and intros are centered. */
+  .hero h1,
+  .hero .lead,
+  .wired h2,
+  .wired h2 + p {
+    text-align: center;
+    text-wrap: balance;
+  }
+
   .screens,
   .quiz-grid,
   .courses-grid,

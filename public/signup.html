@@ -895,7 +895,7 @@ html, body { margin: 0; background: transparent; color: #0d1325; font-family: "F
   height: 44px; padding: 0 16px !important; border: 1.5px solid #8a94ad !important;
   border-radius: 10px !important; color: #0d1325 !important; background: #fff !important; font-size: 16px !important;
 }
-#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input:focus { outline: 3px solid #0d1325; outline-offset: 2px; }
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input:focus { outline: 2px solid #5b3fd6; outline-offset: -2px; }
 #mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description p { color: #0d1325 !important; font-size: 14px !important; }
 #mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button {
   height: 44px; border-radius: 10px !important; font-size: 16px !important; font-weight: 700 !important; background: #5b3fd6 !important; color: #fff !important;
@@ -908,6 +908,9 @@ html, body { margin: 0; background: transparent; color: #0d1325; font-family: "F
 #mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input::placeholder { color: #4a5470 !important; opacity: 1; }
 #mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::before { background-color: #fff !important; border: 2px solid #0d1325 !important; }
 #mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow input[type=checkbox]:checked~.label-description::before { background-color: #5b3fd6 !important; }
+.email-error { margin: 8px 0 0; color: #b3261e; font-size: 14px; line-height: 1.4; }
+.email-error button { padding: 4px 0; border: 0; background: none; color: #5b3fd6; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#mlb2-47956769.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input[aria-invalid="true"] { border-color: #b3261e !important; }
 </style>
 <script>
 // Start with an empty email field, even when the browser restores the page.
@@ -915,6 +918,73 @@ const email = document.querySelector('input[type="email"]');
 email.defaultValue = "";
 email.value = "";
 window.addEventListener("pageshow", () => (email.value = ""));
+
+// Check the address before MailerLite gets it: right shape, a real-looking domain, no common typos.
+const form = email.form;
+const consent = form.querySelector('input[type="checkbox"]');
+const EMAIL = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i;
+const TYPOS = {
+  "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com",
+  "gnail.com": "gmail.com", "gmaill.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com", "gmail.cm": "gmail.com",
+  "yaho.com": "yahoo.com", "yahooo.com": "yahoo.com", "yhoo.com": "yahoo.com", "yahoo.co": "yahoo.com", "yahoo.con": "yahoo.com",
+  "hotmial.com": "hotmail.com", "hotmai.com": "hotmail.com", "hotmail.co": "hotmail.com", "hotmail.con": "hotmail.com",
+  "outlok.com": "outlook.com", "outloo.com": "outlook.com", "outlook.co": "outlook.com", "outlook.con": "outlook.com",
+  "iclod.com": "icloud.com", "icoud.com": "icloud.com", "icloud.co": "icloud.com", "icloud.con": "icloud.com",
+};
+let confirmed = ""; // An unusual address the visitor chose to keep after seeing the suggestion.
+
+const error = document.createElement("p");
+error.className = "email-error";
+error.id = "email-error";
+error.setAttribute("role", "alert");
+error.hidden = true;
+email.after(error);
+email.setAttribute("aria-describedby", error.id);
+form.noValidate = true;
+
+const showError = (message, field) => {
+  error.textContent = message;
+  error.hidden = !message;
+  email.setAttribute("aria-invalid", String(field === email));
+  field?.focus();
+};
+const isReady = () => {
+  const value = email.value.trim();
+  if (email.value !== value) email.value = value;
+  if (!value) return showError("Enter your email address.", email), false;
+  const [name, domain = ""] = value.split("@");
+  if (!EMAIL.test(value) || /^\.|\.$|\.\./.test(name)) {
+    return showError("That email address doesn’t look right. It should look like name@example.com.", email), false;
+  }
+  const fixed = TYPOS[domain.toLowerCase()];
+  if (fixed && confirmed !== value) {
+    confirmed = value;
+    showError("Did you mean ", email);
+    const fix = document.createElement("button");
+    fix.type = "button";
+    fix.textContent = `${name}@${fixed}`;
+    fix.addEventListener("click", () => {
+      email.value = fix.textContent;
+      showError("", null);
+      email.focus();
+    });
+    error.append(fix, "? If not, press Subscribe again.");
+    return false;
+  }
+  if (!consent.checked) return showError("Check the box below to get emails from Study Buddy.", consent), false;
+  showError("", null);
+  return true;
+};
+// Runs before MailerLite's own handlers, so an address that fails never leaves the page.
+const guard = (event) => {
+  const submitting = event.type === "submit" || event.target.closest?.('button[type="submit"]');
+  if (!submitting || isReady()) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+};
+window.addEventListener("click", guard, true);
+window.addEventListener("submit", guard, true);
+email.addEventListener("input", () => showError("", null));
 
 // Tell the landing page how tall the form is, so the iframe never scrolls.
 const reportHeight = () =>
