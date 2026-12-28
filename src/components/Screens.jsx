@@ -26,7 +26,7 @@ export function Screens() {
       <div className="container">
         <div className="screens">
           <div>
-            <h2>See how it works</h2>
+            <h2>See How It Works</h2>
             <ul className="screens-list">
               {features.map((feature, i) => (
                 <li key={feature.title}>

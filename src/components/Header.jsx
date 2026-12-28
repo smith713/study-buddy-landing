@@ -4,8 +4,8 @@ import { Logo } from "./Logo.jsx";
 import { AppStoreBadge } from "./AppStoreBadge.jsx";
 
 const links = [
-  { href: "#features", label: "How it works" },
-  { href: "#try", label: "Try it" },
+  { href: "#features", label: "How It Works" },
+  { href: "#try", label: "Try It" },
   { href: "#courses", label: "Courses" },
 ];
 

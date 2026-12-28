@@ -6,7 +6,7 @@ export function Hero({ onShowCourse }) {
     <section className="hero">
       <div className="container hero-grid">
         <div>
-          <h1>Study for your first IT certification, one short lesson at a time</h1>
+          <h1>Study for Your First IT Certification, One Short Lesson at a Time</h1>
           <p className="lead">
             Lessons, quizzes and timed practice exams for five popular certs. Made to fit between classes or on the bus
             home.

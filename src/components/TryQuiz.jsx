@@ -39,7 +39,7 @@ export function TryQuiz() {
     <section id="try">
       <div className="container quiz-grid">
         <div>
-          <h2>Try three questions</h2>
+          <h2>Try Three Questions</h2>
           <p className="lead">No download needed. You’ll see the reason behind every answer, just like in the app.</p>
           <ol className="quiz-track" aria-label="Your answers">
             {quiz.map((question, i) => (
@@ -59,7 +59,7 @@ export function TryQuiz() {
             {done ? (
               <>
                 <h3 ref={headingRef} tabIndex={-1}>
-                  You got {score} of {quiz.length}
+                  You Got {score} of {quiz.length}
                 </h3>
                 <p>
                   {score === quiz.length

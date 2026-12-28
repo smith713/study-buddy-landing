@@ -7,7 +7,7 @@ export function Courses({ openCourse, onToggle }) {
     <section id="courses">
       <div className="container courses-grid">
         <div>
-          <h2>Five certs to choose from</h2>
+          <h2>Five Certs to Choose From</h2>
           <p className="lead">
             An IT certification is an exam that shows employers what you can do with tech. New to all this? Start with
             A+.

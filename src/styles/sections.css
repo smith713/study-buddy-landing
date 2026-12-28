@@ -201,18 +201,19 @@
   position: relative;
   display: grid;
   flex: 1;
-  justify-items: start;
+  justify-items: center;
   gap: 6px;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  text-align: center;
 }
 
 .quiz-track li + li::before {
   content: "";
   position: absolute;
   top: 15px;
-  right: calc(100% + 4px);
-  width: calc(100% - 40px);
+  right: calc(50% + 22px);
+  width: calc(100% - 44px);
   height: 2px;
   background: var(--line);
 }
@@ -477,7 +478,8 @@
 .start > div:first-child {
   display: grid;
   align-content: center;
-  justify-items: start;
+  justify-items: center;
+  text-align: center;
   background: var(--teal);
 }
 

@@ -82,10 +82,13 @@
 }
 
 .hero .app-store-badge {
-  margin-top: 20px;
+  display: block;
+  width: fit-content;
+  margin: 20px auto 0;
 }
 
 .hero-note {
+  text-align: center;
   margin-top: 10px;
   color: var(--muted);
   font-size: 0.875rem;
