@@ -138,32 +138,47 @@
 
 .network-hub {
   position: absolute;
-  top: 51%;
+  top: 54.9%;
   left: 50%;
-  width: 23%;
+  width: 48%;
   translate: -50% -50%;
   animation: arrive 0.6s var(--ease) backwards;
 }
 
+/* The buddy gives a small hop each time a certification is picked. */
 .network-hub img {
   position: relative;
   width: 100%;
-  border-radius: 23%;
+  transform-origin: 50% 100%;
+  animation: hop 0.5s var(--ease);
 }
 
-/* One ring goes out from the logo each time a certification is picked. */
+@keyframes hop {
+  25% {
+    transform: scale(1.05, 0.94);
+  }
+  60% {
+    transform: translateY(-5%) scale(0.98, 1.03);
+  }
+}
+
+/* One ring goes out from the logo at the same time. */
 .network-pulse {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 50%;
+  width: 84%;
+  aspect-ratio: 1;
   border: 3px solid var(--teal);
-  border-radius: 23%;
+  border-radius: 50%;
+  translate: -50% -50%;
   animation: pulse 0.9s ease-out forwards;
 }
 
 @keyframes pulse {
   to {
     opacity: 0;
-    transform: scale(1.55);
+    transform: scale(1.7);
   }
 }
 

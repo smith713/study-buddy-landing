@@ -3,16 +3,16 @@ import { image } from "../config.js";
 import { courses } from "../data/courses.js";
 import { useReducedMotion } from "../hooks/useReducedMotion.js";
 
-// The picture is drawn on a 520 x 400 board and scaled to fit.
+// The picture is drawn on a 520 x 430 board and scaled to fit.
 const WIDTH = 520;
-const HEIGHT = 400;
-const HUB = { x: 260, y: 204 };
+const HEIGHT = 430;
+const HUB = { x: 260, y: 236 };
 const HOMES = [
-  { x: 88, y: 104 },
-  { x: 260, y: 60 },
-  { x: 432, y: 104 },
-  { x: 400, y: 318 },
-  { x: 120, y: 318 },
+  { x: 58, y: 122 },
+  { x: 260, y: 58 },
+  { x: 462, y: 122 },
+  { x: 440, y: 358 },
+  { x: 80, y: 358 },
 ];
 const PACKETS = [0, 1, 2];
 const TOUR_STEP = 2600;
@@ -145,8 +145,8 @@ export function CertNetwork({ onShowCourse }) {
     <div className="network">
       <div className="network-board" ref={board} role="group" aria-label="Certifications in Study Buddy">
         <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
-          <circle className="network-ring" cx={HUB.x} cy={HUB.y} r="82" />
-          <circle className="network-ring" cx={HUB.x} cy={HUB.y} r="122" />
+          <circle className="network-ring" cx={HUB.x} cy={HUB.y} r="146" />
+          <circle className="network-ring" cx={HUB.x} cy={HUB.y} r="184" />
           {courses.map((item, i) => (
             <g key={item.name} className={i === active ? "is-active" : undefined}>
               <path className="cable-line" ref={(el) => (cableEls.current[i] = el)} />
@@ -164,7 +164,13 @@ export function CertNetwork({ onShowCourse }) {
         </svg>
         <div className="network-hub">
           <span key={active} className="network-pulse" aria-hidden="true" />
-          <img src={image("app-icon.png")} alt="Study Buddy app icon, a smiling open book" width="320" height="320" />
+          <img
+            key={`buddy-${active}`}
+            src={image("buddy.png")}
+            alt="Study Buddy, a smiling open book with one hand on its hip and the other holding a checkmark"
+            width="639"
+            height="542"
+          />
         </div>
         {courses.map((item, i) => (
           <button
