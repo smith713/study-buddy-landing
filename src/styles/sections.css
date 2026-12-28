@@ -260,7 +260,7 @@
 /* Download, updates, footer */
 .download {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: 300px minmax(0, 1fr);
   align-items: center;
   gap: clamp(32px, 6vw, 88px);
 }
@@ -270,7 +270,7 @@
 }
 
 .updates {
-  padding-block: clamp(48px, 6vw, 72px);
+  padding-block: clamp(32px, 4vw, 48px);
   background: var(--violet-pale);
 }
 
@@ -298,7 +298,7 @@
 }
 
 .footer {
-  padding-block: 48px 40px;
+  padding-block: 20px 24px;
 }
 
 .footer-top {
@@ -306,32 +306,37 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 4px 24px;
 }
 
-.footer-brand p {
-  margin-top: 10px;
+.footer .logo {
+  font-size: 1.25rem;
+}
+
+.footer .logo .buddy {
+  width: 40px;
 }
 
 .footer-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
+  gap: 20px;
+  font-size: 0.9375rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .footer-links a {
-  padding-block: 8px;
+  padding-block: 10px;
   text-underline-offset: 4px;
 }
 
 .footer-legal {
   display: grid;
-  gap: 8px;
-  max-width: 90ch;
-  margin-top: 32px;
+  gap: 2px;
+  margin-top: 8px;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
 }
 
 @media (max-width: 960px) {
