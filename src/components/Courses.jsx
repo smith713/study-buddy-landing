@@ -1,56 +1,54 @@
-import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { image } from "../config.js";
 import { courses } from "../data/courses.js";
 import { useDialog } from "../hooks/useDialog.js";
-import { SectionIntro } from "./SectionIntro.jsx";
 
 export function Courses() {
   const { content: course, open, close, dialogProps } = useDialog();
 
   return (
-    <section id="courses" className="section section--tinted">
+    <section id="courses" className="section">
       <div className="container">
-        <SectionIntro
-          kicker="Choose your path"
-          title={
-            <>
-              Your next certification <span className="gradient-text">starts here.</span>
-            </>
-          }
-        >
-          Five study paths for popular IT certifications. Try a free preview of any course, then unlock only the
-          ones you need with a one-time purchase.
-        </SectionIntro>
+        <div className="intro">
+          <h2>Which one sounds like you?</h2>
+          <p className="lead">
+            An IT certification is an exam that shows employers what you can do with tech. Pick the card that fits and
+            see what’s on the test.
+          </p>
+        </div>
 
-        <ul className="course-grid">
+        <ul className="index-cards">
           {courses.map((item) => (
             <li key={item.name}>
-              <button type="button" className="course-card" aria-haspopup="dialog" onClick={() => open(item)}>
-                <span className="course-badge">
-                  <img src={image(item.badge)} alt="" loading="lazy" />
-                </span>
-                <span className="course-name">{item.name}</span>
-                <span className="course-label">{item.label}</span>
-                <span className="course-more">
-                  Explore exam <ArrowRight size={15} aria-hidden="true" />
+              <button type="button" className="index-card" aria-haspopup="dialog" onClick={() => open(item)}>
+                <span className="index-card-hook">{item.hook}</span>
+                <span className="index-card-foot">
+                  <img src={image(item.badge)} alt="" width="72" height="72" loading="lazy" />
+                  <span>
+                    <b>{item.name}</b>
+                    <span className="index-card-link">See what’s on it</span>
+                  </span>
                 </span>
               </button>
             </li>
           ))}
+          <li className="index-tip">
+            <h3>Not sure yet?</h3>
+            <p>A+ covers the basics of computers, so it’s a good first pick. Every course has a free preview.</p>
+          </li>
         </ul>
       </div>
 
-      <dialog className="dialog dialog--course" aria-labelledby="course-title" {...dialogProps}>
+      <dialog className="dialog" aria-labelledby="course-title" {...dialogProps}>
         {course && (
           <>
             <div className="dialog-header">
-              <p className="kicker">Choose your path</p>
+              <h2 id="course-title">{course.name}</h2>
               <button type="button" className="icon-button" autoFocus onClick={close} aria-label="Close exam information">
                 <X size={22} />
               </button>
             </div>
-            <h2 id="course-title">{course.name}</h2>
-            <p className="course-dialog-label">{course.label}</p>
+            <p>{course.label}</p>
             <h3>About the exam</h3>
             <p>{course.overview}</p>
             <h3>What it covers</h3>

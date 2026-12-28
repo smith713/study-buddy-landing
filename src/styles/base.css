@@ -1,34 +1,28 @@
+/* The palette is a No. 2 pencil: yellow barrel, pink eraser, green band, graphite. */
 :root {
-  /* Color */
-  --bg: #080c18;
-  --bg-raised: #0d1325;
-  --surface: rgb(255 255 255 / 0.04);
-  --surface-strong: rgb(255 255 255 / 0.07);
-  --border: rgb(255 255 255 / 0.09);
-  --border-strong: rgb(255 255 255 / 0.16);
-  --text: #f3f5ff;
-  --muted: #a7b1c8;
-  --subtle: #7b86a1;
-  --violet: #a07fff;
-  --blue: #65a6ff;
-  --teal: #5eead4;
-  --gradient: linear-gradient(100deg, #a882ff, #65a6ff 55%, #6ae2db);
-  --focus: #c4b2ff;
+  --yellow: #ffc72c;
+  --yellow-shade: #f4b400;
+  --yellow-light: #ffda6b;
+  --pink: #ff9eae;
+  --green: #14784f;
+  --green-pale: #d3f0df;
+  --red: #b3261e;
+  --red-pale: #ffe1df;
+  --sky: #d6ecff;
+  --rule: #a9d3f7;
+  --ink: #14233f;
+  --muted: #46546f;
+  --paper: #fff;
 
-  /* Type */
-  --font-display: "Outfit Variable", "Outfit", system-ui, sans-serif;
-  --font-body: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+  --font-display: "Gabarito Variable", "Gabarito", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, sans-serif;
 
-  /* Shape and spacing */
-  --radius-sm: 14px;
-  --radius: 22px;
-  --radius-lg: 32px;
-  --gutter: clamp(24px, 6vw, 96px);
-  --max-width: 1200px;
-  --section-space: clamp(72px, 9vw, 128px);
-  --header-height: 76px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --max-width: 1180px;
+  --section-space: clamp(72px, 9vw, 120px);
+  --header-height: 72px;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -39,29 +33,31 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 16px);
+  scroll-padding-top: var(--header-height);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  font-size: 1.0625rem;
+  line-height: 1.55;
 }
 
-img {
+img,
+svg {
   display: block;
   max-width: 100%;
 }
 
+img {
+  height: auto;
+}
+
 a {
   color: inherit;
-  text-decoration: none;
 }
 
 button {
@@ -72,26 +68,153 @@ button {
 
 h1,
 h2,
-h3 {
+h3,
+p {
   margin: 0;
+}
+
+h1,
+h2,
+h3 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
+h2 {
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
 p {
-  margin: 0;
   text-wrap: pretty;
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 4px;
-  border-radius: 8px;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-::selection {
-  background: rgb(160 127 255 / 0.35);
+h2:focus {
+  outline: none;
+}
+
+.container {
+  width: min(var(--max-width), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--sky {
+  background: var(--sky);
+}
+
+.section--ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.section--ink :focus-visible {
+  outline-color: var(--yellow);
+}
+
+.intro {
+  max-width: 660px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.lead {
+  margin-top: 16px;
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: #24406f;
+}
+
+.text-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sky);
+}
+
+/* Apple's badge: shown as supplied, sized by height only. */
+.app-store-badge {
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+  border-radius: 10px;
+}
+
+.app-store-badge img {
+  width: auto;
+  height: 100%;
+}
+
+.app-store-badge--sm {
+  height: 42px;
+}
+
+.app-store-badge--lg {
+  height: 60px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -102,7 +225,7 @@ p {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition: none !important;
+    animation: none !important;
   }
 }

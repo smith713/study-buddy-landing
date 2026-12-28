@@ -29,7 +29,7 @@ export function NewsletterSignup() {
       ref={frameRef}
       className="signup-frame"
       title="Study Buddy email signup"
-      src={asset("signup.html?v=launch-1")}
+      src={asset("signup.html?v=pencil-1")}
       style={{ height }}
     />
   );

@@ -1,6 +1,7 @@
 export const courses = [
   {
     name: "CompTIA A+",
+    hook: "I’m the one who fixes everybody’s phone and laptop.",
     label: "IT support",
     badge: "cert-a-plus.png",
     overview:
@@ -15,6 +16,7 @@ export const courses = [
   },
   {
     name: "CompTIA Network+",
+    hook: "I want to know how the Wi-Fi really works.",
     label: "Networking",
     badge: "cert-network-plus.png",
     overview:
@@ -29,6 +31,7 @@ export const courses = [
   },
   {
     name: "CompTIA Security+",
+    hook: "I want to stop hackers.",
     label: "Cybersecurity",
     badge: "cert-security-plus.png",
     overview:
@@ -43,7 +46,8 @@ export const courses = [
   },
   {
     name: "Cisco CCNA",
-    label: "200-301 · Networking",
+    hook: "I want to build the networks big companies run on.",
+    label: "Networking, exam 200-301",
     badge: "cert-ccna.png",
     overview:
       "CCNA validates the skills to install, operate, and troubleshoot small to medium-sized enterprise networks.",
@@ -57,7 +61,8 @@ export const courses = [
   },
   {
     name: "Microsoft Azure Fundamentals",
-    label: "AZ-900 · Cloud",
+    hook: "I want to know what “the cloud” actually is.",
+    label: "Cloud, exam AZ-900",
     badge: "cert-azure.png",
     overview: "AZ-900 assesses foundational knowledge of cloud computing and Microsoft Azure.",
     topics: ["Cloud concepts", "Azure architecture and services", "Azure management and governance"],

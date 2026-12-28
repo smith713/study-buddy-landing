@@ -1,32 +1,29 @@
-import { image } from "../config.js";
 import { AppStoreBadge } from "./AppStoreBadge.jsx";
+import { Buddy } from "./Buddy.jsx";
 import { NewsletterSignup } from "./NewsletterSignup.jsx";
 
 export function Download() {
   return (
-    <section id="download" className="section">
-      <div className="container">
-        <div className="download-card">
-          <img className="download-mark" src={image("study-buddy-logo.png")} alt="" width="88" height="88" />
-          <p className="kicker">Now on the App Store</p>
-          <h2>
-            Your future is worth <span className="gradient-text">studying for.</span>
-          </h2>
-          <p className="section-lead">
-            Download Study Buddy free and start your next certification today. Lessons, practice, and progress, all in
-            one place.
-          </p>
-          <AppStoreBadge size="lg" />
+    <>
+      <section id="download" className="section section--ink">
+        <div className="container download">
+          <Buddy mood="happy" />
+          <div>
+            <h2>Got five minutes? Do your first lesson.</h2>
+            <p className="lead">Download Study Buddy free and try any course before you buy.</p>
+            <AppStoreBadge size="lg" />
+          </div>
         </div>
-
-        <div id="updates" className="updates">
-          <div className="updates-copy">
-            <h3>Get study tips and course updates</h3>
+      </section>
+      <section id="updates" className="updates">
+        <div className="container updates-grid">
+          <div>
+            <h2>Get study tips by email</h2>
             <p>New courses, features, and the occasional study tip. No spam. Unsubscribe anytime.</p>
           </div>
           <NewsletterSignup />
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

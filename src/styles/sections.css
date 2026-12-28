@@ -1,0 +1,407 @@
+/* Courses: ruled index cards */
+.index-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index-cards li {
+  display: flex;
+}
+
+/* The text sits on the blue lines: each line is 36px tall, starting under the pink rule. */
+.index-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--pink), var(--pink)) 0 46px / 100% 3px no-repeat,
+    repeating-linear-gradient(transparent 0 34px, var(--rule) 34px 36px) 0 49px / 100% 144px no-repeat,
+    var(--paper);
+  text-align: left;
+  transition: transform 0.18s ease-out;
+}
+
+.index-cards li:nth-child(odd) .index-card {
+  transform: rotate(-1.2deg);
+}
+
+.index-cards li:nth-child(even) .index-card {
+  transform: rotate(1deg);
+}
+
+.index-cards li .index-card:hover,
+.index-cards li .index-card:focus-visible {
+  transform: none;
+}
+
+.index-card-hook {
+  min-height: 193px;
+  padding: 53px 22px 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+}
+
+.index-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  padding: 20px 22px;
+}
+
+.index-card-foot img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.index-card-foot b {
+  display: block;
+  line-height: 1.25;
+}
+
+.index-card-link {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.index-cards .index-tip {
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 28px;
+}
+
+.index-tip p {
+  margin-top: 10px;
+}
+
+/* How it works */
+.how-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 100px);
+}
+
+.steps {
+  display: grid;
+  gap: 4px;
+  margin: 28px 0 0 -16px;
+  padding: 0;
+  list-style: none;
+}
+
+.steps button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  text-align: left;
+}
+
+.steps button:hover {
+  background: #c3e2fd;
+}
+
+.steps button[aria-pressed="true"] {
+  background: var(--paper);
+}
+
+.steps b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.steps [aria-pressed="true"] .step-number {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.phone {
+  width: min(310px, 100%);
+  margin-inline: auto;
+  padding: 10px;
+  border-radius: 46px;
+  background: var(--ink);
+}
+
+.phone-screen {
+  overflow: hidden;
+  padding-top: 26px;
+  border-radius: 37px;
+  background: #111a35;
+}
+
+/* On phones the screen opens under the step you tap, so it is always in view. */
+.steps .phone {
+  display: none;
+  margin-block: 14px 24px;
+}
+
+/* Features */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 5;
+  height: 440px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.feature--wide {
+  flex-direction: row;
+  grid-column: span 7;
+}
+
+.feature--yellow {
+  background: var(--yellow);
+}
+
+.feature--green {
+  background: var(--green);
+  color: #fff;
+}
+
+.feature--sky {
+  background: var(--sky);
+}
+
+.feature--pink {
+  background: var(--pink);
+}
+
+.feature--ink {
+  background: var(--ink);
+  color: #fff;
+}
+
+.feature-copy {
+  padding: 30px 30px 24px;
+}
+
+.feature--wide .feature-copy {
+  flex: 1;
+  align-self: flex-end;
+  padding: 32px 8px 34px 32px;
+}
+
+.feature h3 {
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+}
+
+.feature p {
+  margin-top: 10px;
+}
+
+.feature-shot {
+  flex: 1;
+  display: block;
+  min-height: 0;
+  margin: 0 30px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: #f3f6fc;
+  cursor: zoom-in;
+}
+
+.feature-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.feature--wide .feature-shot {
+  flex: 0 0 50%;
+  margin: 32px 32px 0 16px;
+}
+
+/* Download, updates, footer */
+.download {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+}
+
+.download .app-store-badge {
+  margin-top: 28px;
+}
+
+.updates {
+  padding-block: clamp(48px, 6vw, 72px);
+  background: var(--pink);
+}
+
+.updates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(20px, 5vw, 72px);
+}
+
+.updates h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+}
+
+.updates p {
+  margin-top: 12px;
+}
+
+.signup-frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color-scheme: light;
+}
+
+.footer {
+  padding-block: 48px 40px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-brand p {
+  margin-top: 10px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-weight: 600;
+}
+
+.footer-links a {
+  padding-block: 8px;
+  text-underline-offset: 4px;
+}
+
+.footer-legal {
+  display: grid;
+  gap: 8px;
+  max-width: 90ch;
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 960px) {
+  .index-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .how-grid,
+  .updates-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .how-grid > .phone {
+    display: none;
+  }
+
+  .steps .phone {
+    display: block;
+  }
+
+  .feature,
+  .feature--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .index-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .steps {
+    margin-inline: -12px;
+  }
+
+  .steps button {
+    padding: 12px;
+  }
+
+  .phone {
+    width: 270px;
+  }
+
+  .feature,
+  .feature--wide {
+    flex-direction: column;
+    height: 460px;
+  }
+
+  .feature-copy,
+  .feature--wide .feature-copy {
+    flex: none;
+    align-self: auto;
+    padding: 26px 24px 22px;
+  }
+
+  .feature-shot,
+  .feature--wide .feature-shot {
+    flex: 1;
+    margin: 0 24px;
+  }
+
+  .download {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .download .buddy {
+    width: 200px;
+  }
+}

@@ -1,50 +1,35 @@
-import { ChevronRight, Sparkles } from "lucide-react";
 import { AppStoreBadge } from "./AppStoreBadge.jsx";
-import { HeroPhones } from "./HeroPhones.jsx";
+import { TryQuiz } from "./TryQuiz.jsx";
 
-const stats = [
-  { value: "5", label: "certification paths" },
-  { value: "105", label: "bite-sized lessons" },
-  { value: "660+", label: "practice questions" },
-];
-
+/** The top of the page is a giant No. 2 pencil: eraser (header), metal band, yellow barrel, sharpened tip. */
 export function Hero() {
   return (
     <section className="hero">
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <Sparkles size={14} aria-hidden="true" /> Now on the App Store
-          </p>
-          <h1>
-            Big goals.
-            <br />
-            Better study habits.
-            <br />
-            <span className="gradient-text">Meet your Study Buddy.</span>
-          </h1>
-          <p className="hero-lead">
-            Your personal space to learn, practice, and build confidence for your next IT certification. One
-            lesson, one quiz, one win at a time.
-          </p>
-          <div className="hero-actions">
+      <div className="ferrule" aria-hidden="true" />
+      <div className="barrel">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <h1>Your first IT cert starts with one question.</h1>
+            <p className="lead">
+              Study Buddy turns A+, Network+, Security+, CCNA and Azure into short lessons and quick quizzes. Fit one in
+              between classes, on the bus, or before practice.
+            </p>
             <AppStoreBadge size="lg" />
-            <a className="button button--ghost" href="#how">
-              See how it works <ChevronRight size={18} aria-hidden="true" />
-            </a>
+            <p className="hero-note">
+              Free to download for iPhone and iPad, with a free preview of every course. Unlock a full course with a
+              one-time purchase.
+            </p>
           </div>
-          <p className="hero-note">Free to download for iPhone and iPad. Unlock courses with a one-time purchase.</p>
-          <dl className="hero-stats">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <dt>{stat.label}</dt>
-                <dd>{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <TryQuiz />
         </div>
-        <HeroPhones />
       </div>
+      <svg className="pencil-tip" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H1440L770 224Q720 240 670 224Z" fill="#F6D9AE" />
+        <path d="M563 188H877L770 224Q720 240 670 224Z" fill="#14233F" />
+        <path d="M0 0H360Q180 76 0 0Z" fill="#F4B400" />
+        <path d="M360 0H1080Q720 124 360 0Z" fill="#FFC72C" />
+        <path d="M1080 0H1440Q1260 76 1080 0Z" fill="#FFDA6B" />
+      </svg>
     </section>
   );
 }

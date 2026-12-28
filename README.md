@@ -18,9 +18,10 @@ npm run build    # production build in dist/
 | --- | --- |
 | App Store link | `src/config.js` (`APP_STORE_URL`) |
 | Page sections | `src/components/` (one file per section) |
-| Course, feature and how-it-works text | `src/data/` |
+| Course, feature, how-it-works and quiz text | `src/data/` |
+| Mascot (drawn in code, three moods) | `src/components/Buddy.jsx` |
 | Styles | `src/styles/` (`base.css` holds colors, fonts and spacing) |
-| Fonts | Outfit and DM Sans, self-hosted through `@fontsource-variable` |
+| Fonts | Gabarito and Atkinson Hyperlegible Next, self-hosted through `@fontsource-variable` |
 | Images | `public/images/` |
 | Support and privacy pages | `public/support.html`, `public/privacy.html` |
 | Email signup | `public/signup.html` (MailerLite form, shown in an iframe) |
