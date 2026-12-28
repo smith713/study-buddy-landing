@@ -1,17 +1,15 @@
-/* The palette is a No. 2 pencil: yellow barrel, pink eraser, green band, graphite. */
+/* The app's own colors, used as flat fields on a light page. Navy is for text, not backgrounds. */
 :root {
-  --yellow: #ffc72c;
-  --yellow-shade: #f4b400;
-  --yellow-light: #ffda6b;
-  --pink: #ff9eae;
-  --green: #14784f;
-  --green-pale: #d3f0df;
-  --red: #b3261e;
-  --red-pale: #ffe1df;
-  --sky: #d6ecff;
-  --rule: #a9d3f7;
-  --ink: #14233f;
-  --muted: #46546f;
+  --teal: #5eead4;
+  --teal-pale: #d5faf3;
+  --teal-dark: #0f6b63;
+  --blue: #65a6ff;
+  --blue-pale: #e3eeff;
+  --violet: #5b3fd6;
+  --violet-light: #a07fff;
+  --violet-pale: #ebe5ff;
+  --ink: #0d1325;
+  --muted: #4a5470;
   --paper: #fff;
 
   --font-display: "Gabarito Variable", "Gabarito", system-ui, sans-serif;
@@ -114,17 +112,17 @@ h2:focus {
   padding-block: var(--section-space);
 }
 
-.section--sky {
-  background: var(--sky);
+.section--blue {
+  background: var(--blue-pale);
 }
 
-.section--ink {
-  background: var(--ink);
+.section--violet {
+  background: var(--violet);
   color: var(--paper);
 }
 
-.section--ink :focus-visible {
-  outline-color: var(--yellow);
+.section--violet :focus-visible {
+  outline-color: var(--teal);
 }
 
 .intro {
@@ -146,7 +144,7 @@ h2:focus {
   padding: 10px 26px;
   border: 0;
   border-radius: 12px;
-  background: var(--ink);
+  background: var(--violet);
   color: var(--paper);
   font-family: var(--font-display);
   font-size: 1.125rem;
@@ -155,7 +153,7 @@ h2:focus {
 }
 
 .button:hover {
-  background: #24406f;
+  background: #472fb3;
 }
 
 .text-button {
@@ -177,7 +175,7 @@ h2:focus {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--sky);
+  background: var(--blue-pale);
 }
 
 /* Apple's badge: shown as supplied, sized by height only. */

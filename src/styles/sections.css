@@ -12,18 +12,18 @@
   display: flex;
 }
 
-/* The text sits on the blue lines: each line is 36px tall, starting under the pink rule. */
+/* The text sits on the blue lines: each line is 36px tall, starting under the violet rule. */
 .index-card {
   display: flex;
   flex: 1;
   flex-direction: column;
   padding: 0;
   overflow: hidden;
-  border: 1.5px solid var(--rule);
+  border: 1.5px solid #c6dcff;
   border-radius: 6px;
   background:
-    linear-gradient(var(--pink), var(--pink)) 0 46px / 100% 3px no-repeat,
-    repeating-linear-gradient(transparent 0 34px, var(--rule) 34px 36px) 0 49px / 100% 144px no-repeat,
+    linear-gradient(var(--violet-light), var(--violet-light)) 0 46px / 100% 3px no-repeat,
+    repeating-linear-gradient(transparent 0 34px, #c6dcff 34px 36px) 0 49px / 100% 144px no-repeat,
     var(--paper);
   text-align: left;
   transition: transform 0.18s ease-out;
@@ -72,7 +72,7 @@
 }
 
 .index-card-link {
-  color: var(--green);
+  color: var(--violet);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -117,7 +117,7 @@
 }
 
 .steps button:hover {
-  background: #c3e2fd;
+  background: #cfe1ff;
 }
 
 .steps button[aria-pressed="true"] {
@@ -145,7 +145,8 @@
 }
 
 .steps [aria-pressed="true"] .step-number {
-  background: var(--ink);
+  border-color: var(--violet);
+  background: var(--violet);
   color: var(--paper);
 }
 
@@ -194,26 +195,21 @@
   grid-column: span 7;
 }
 
-.feature--yellow {
-  background: var(--yellow);
+.feature--teal {
+  background: var(--teal);
 }
 
-.feature--green {
-  background: var(--green);
+.feature--violet {
+  background: var(--violet);
   color: #fff;
 }
 
-.feature--sky {
-  background: var(--sky);
+.feature--blue {
+  background: var(--blue);
 }
 
-.feature--pink {
-  background: var(--pink);
-}
-
-.feature--ink {
-  background: var(--ink);
-  color: #fff;
+.feature--lilac {
+  background: var(--violet-pale);
 }
 
 .feature-copy {
@@ -273,7 +269,7 @@
 
 .updates {
   padding-block: clamp(48px, 6vw, 72px);
-  background: var(--pink);
+  background: var(--violet-pale);
 }
 
 .updates-grid {

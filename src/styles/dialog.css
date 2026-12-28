@@ -10,7 +10,7 @@
 }
 
 .dialog::backdrop {
-  background: rgb(20 35 63 / 0.7);
+  background: rgb(13 19 37 / 0.6);
 }
 
 .dialog-header {
@@ -60,7 +60,7 @@
   align-items: center;
   gap: 6px;
   margin-top: 24px;
-  color: var(--green);
+  color: var(--violet);
   font-weight: 600;
   text-underline-offset: 4px;
 }

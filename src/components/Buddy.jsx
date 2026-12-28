@@ -12,11 +12,11 @@ export function Buddy({ mood = "ready", className = "" }) {
       <path d="M120 58v26" stroke="#C9DDF5" strokeWidth="5" strokeLinecap="round" />
 
       {/* Face */}
-      <g stroke="#14233F" strokeWidth="6" strokeLinecap="round" fill="none">
+      <g stroke="#0D1325" strokeWidth="6" strokeLinecap="round" fill="none">
         {mood === "happy" ? (
           <>
             <path d="M70 104q12-16 24 0M146 104q12-16 24 0" />
-            <path d="M100 122q20 28 40 0Z" fill="#14233F" strokeLinejoin="round" />
+            <path d="M100 122q20 28 40 0Z" fill="#0D1325" strokeLinejoin="round" />
           </>
         ) : (
           <>
@@ -27,19 +27,19 @@ export function Buddy({ mood = "ready", className = "" }) {
       </g>
       {mood !== "happy" && (
         <>
-          <ellipse cx="82" cy="101" rx="9" ry="13" fill="#14233F" />
-          <ellipse cx="158" cy="101" rx="9" ry="13" fill="#14233F" />
+          <ellipse cx="82" cy="101" rx="9" ry="13" fill="#0D1325" />
+          <ellipse cx="158" cy="101" rx="9" ry="13" fill="#0D1325" />
           <circle cx="85" cy="96" r="3.5" fill="#fff" />
           <circle cx="161" cy="96" r="3.5" fill="#fff" />
         </>
       )}
-      <ellipse cx="62" cy="124" rx="11" ry="7" fill="#FF9EAE" />
-      <ellipse cx="178" cy="124" rx="11" ry="7" fill="#FF9EAE" />
+      <ellipse cx="62" cy="124" rx="11" ry="7" fill="#BBD6FF" />
+      <ellipse cx="178" cy="124" rx="11" ry="7" fill="#BBD6FF" />
 
       {mood === "happy" && (
         <g>
-          <circle cx="204" cy="158" r="27" fill="#14784F" stroke="#fff" strokeWidth="5" />
-          <path d="M192 159l9 9 16-19" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="204" cy="158" r="27" fill="#5EEAD4" stroke="#fff" strokeWidth="5" />
+          <path d="M192 159l9 9 16-19" fill="none" stroke="#0D1325" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       )}
     </svg>

@@ -16,7 +16,7 @@ export function HowItWorks() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="how" className="section section--sky">
+    <section id="how" className="section section--blue">
       <div className="container how-grid">
         <div>
           <h2>Five minutes is enough to start</h2>

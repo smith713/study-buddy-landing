@@ -5,7 +5,7 @@ import { NewsletterSignup } from "./NewsletterSignup.jsx";
 export function Download() {
   return (
     <>
-      <section id="download" className="section section--ink">
+      <section id="download" className="section section--violet">
         <div className="container download">
           <Buddy mood="happy" />
           <div>

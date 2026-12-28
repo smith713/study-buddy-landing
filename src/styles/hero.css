@@ -1,10 +1,9 @@
-/* Header: the eraser */
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
   height: var(--header-height);
-  background: var(--pink);
+  background: var(--paper);
 }
 
 .header-inner {
@@ -57,26 +56,15 @@
   background: none;
 }
 
-/* The metal band */
-.ferrule {
-  height: 44px;
-  background: repeating-linear-gradient(var(--green) 0 8px, #0c5839 8px 12px);
+/* The hero is the top page of an open book, the same shape as the mascot. */
+.page {
+  padding-block: clamp(48px, 6vw, 84px) clamp(24px, 3vw, 40px);
+  background: var(--teal);
 }
 
-/* The six-sided barrel: three visible faces, hard edges */
-.barrel {
-  padding-block: clamp(40px, 5vw, 72px) clamp(32px, 4vw, 48px);
-  background: linear-gradient(
-    90deg,
-    var(--yellow-shade) 25%,
-    var(--yellow) 25% 75%,
-    var(--yellow-light) 75%
-  );
-}
-
-.pencil-tip {
+.page-edge {
   width: 100%;
-  height: clamp(110px, 16vw, 240px);
+  height: clamp(90px, 13vw, 190px);
   margin-top: -1px;
 }
 
@@ -184,14 +172,14 @@
   padding: 8px 14px;
   border: 0;
   border-radius: 12px;
-  background: var(--sky);
+  background: var(--blue-pale);
   font-size: 1.125rem;
   font-weight: 600;
   text-align: left;
 }
 
 .quiz-choices button[data-state="open"]:hover {
-  background: var(--rule);
+  background: #c6dcff;
 }
 
 .quiz-choices button[aria-disabled="true"] {
@@ -212,22 +200,22 @@
 }
 
 .quiz-choices button[data-state="right"] {
-  background: var(--green-pale);
+  background: var(--teal-pale);
 }
 
 [data-state="right"] .bubble {
-  border-color: var(--green);
-  background: var(--green);
+  border-color: var(--teal-dark);
+  background: var(--teal-dark);
   color: #fff;
 }
 
 .quiz-choices button[data-state="wrong"] {
-  background: var(--red-pale);
+  background: var(--violet-pale);
 }
 
 [data-state="wrong"] .bubble {
-  border-color: var(--red);
-  background: var(--red);
+  border-color: var(--violet);
+  background: var(--violet);
   color: #fff;
 }
 
@@ -283,7 +271,7 @@
     align-items: flex-start;
     gap: 0;
     padding: 4px var(--gutter) 28px;
-    background: var(--pink);
+    background: var(--paper);
   }
 
   .nav.is-open {
@@ -302,10 +290,6 @@
 }
 
 @media (max-width: 600px) {
-  .ferrule {
-    height: 32px;
-  }
-
   .quiz-card {
     min-height: 0;
   }

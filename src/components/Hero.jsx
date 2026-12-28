@@ -1,12 +1,11 @@
 import { AppStoreBadge } from "./AppStoreBadge.jsx";
 import { TryQuiz } from "./TryQuiz.jsx";
 
-/** The top of the page is a giant No. 2 pencil: eraser (header), metal band, yellow barrel, sharpened tip. */
+/** The hero is the top page of an open book, with more pages and the cover showing below it. */
 export function Hero() {
   return (
     <section className="hero">
-      <div className="ferrule" aria-hidden="true" />
-      <div className="barrel">
+      <div className="page">
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>Your first IT cert starts with one question.</h1>
@@ -23,12 +22,10 @@ export function Hero() {
           <TryQuiz />
         </div>
       </div>
-      <svg className="pencil-tip" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0H1440L770 224Q720 240 670 224Z" fill="#F6D9AE" />
-        <path d="M563 188H877L770 224Q720 240 670 224Z" fill="#14233F" />
-        <path d="M0 0H360Q180 76 0 0Z" fill="#F4B400" />
-        <path d="M360 0H1080Q720 124 360 0Z" fill="#FFC72C" />
-        <path d="M1080 0H1440Q1260 76 1080 0Z" fill="#FFDA6B" />
+      <svg className="page-edge" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H1440V96C1130 78 860 96 720 190C580 96 310 78 0 96Z" fill="#5B3FD6" />
+        <path d="M0 0H1440V64C1130 46 860 64 720 158C580 64 310 46 0 64Z" fill="#65A6FF" />
+        <path d="M0 0H1440V32C1130 14 860 32 720 126C580 32 310 14 0 32Z" fill="#5EEAD4" />
       </svg>
     </section>
   );
