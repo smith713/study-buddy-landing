@@ -4,9 +4,9 @@ import { Logo } from "./Logo.jsx";
 import { AppStoreBadge } from "./AppStoreBadge.jsx";
 
 const links = [
+  { href: "#features", label: "How it works" },
+  { href: "#try", label: "Try it" },
   { href: "#courses", label: "Courses" },
-  { href: "#how", label: "How it works" },
-  { href: "#features", label: "Features" },
 ];
 
 export function Header() {

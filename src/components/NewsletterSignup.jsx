@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { asset } from "../config.js";
 
-const MIN_HEIGHT = 220;
+const MIN_HEIGHT = 150;
 const MAX_HEIGHT = 1200;
 
 /**
@@ -10,7 +10,7 @@ const MAX_HEIGHT = 1200;
  */
 export function NewsletterSignup() {
   const frameRef = useRef(null);
-  const [height, setHeight] = useState(300);
+  const [height, setHeight] = useState(190);
 
   useEffect(() => {
     const onMessage = (event) => {
@@ -29,7 +29,7 @@ export function NewsletterSignup() {
       ref={frameRef}
       className="signup-frame"
       title="Study Buddy email signup"
-      src={asset("signup.html?v=light-1")}
+      src={asset("signup.html?v=network-1")}
       style={{ height }}
     />
   );

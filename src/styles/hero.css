@@ -3,7 +3,8 @@
   top: 0;
   z-index: 50;
   height: var(--header-height);
-  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  background: #fff;
 }
 
 .header-inner {
@@ -17,32 +18,33 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
-.logo .buddy {
-  width: 54px;
+.logo img {
+  width: 32px;
+  border-radius: 8px;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: clamp(20px, 3vw, 36px);
+  gap: 28px;
 }
 
 .nav a:not(.app-store-badge) {
-  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
   text-decoration: none;
+  transition: color 0.15s;
 }
 
 .nav a:not(.app-store-badge):hover {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
+  color: var(--violet);
 }
 
 .menu-toggle {
@@ -50,275 +52,207 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-right: -8px;
+  margin-right: -10px;
   padding: 0;
   border: 0;
   background: none;
 }
 
+/* Hero */
 .hero {
-  overflow: hidden;
+  padding-block: clamp(24px, 3vw, 36px);
   background: var(--blue-pale);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   align-items: center;
-  gap: clamp(24px, 4vw, 64px);
-}
-
-.hero-copy {
-  padding-block: 40px;
+  gap: clamp(24px, 5vw, 64px);
 }
 
 .hero h1 {
-  font-size: clamp(2.7rem, 5.6vw, 4.7rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  line-height: 1.12;
 }
 
 .hero .lead {
-  max-width: 32em;
-  margin-top: 22px;
+  margin-top: 14px;
+  font-size: 1.0625rem;
 }
 
 .hero .app-store-badge {
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 .hero-note {
-  margin-top: 14px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
-/* Pop-up book. Everything is sized in cqw, so the whole picture scales as one. */
-.popup {
-  container-type: inline-size;
-  align-self: end;
-  width: min(600px, 100%);
+/* Network */
+.network-board {
+  position: relative;
+  width: min(520px, 100%);
   margin-inline: auto;
 }
 
-.popup-stage {
-  position: relative;
-  height: 112cqw;
-}
-
-.popup .buddy {
-  position: absolute;
-  bottom: -2.4cqw;
-  left: 11cqw;
-  width: 78cqw;
-  max-width: none;
-}
-
-.popup-phone {
-  position: absolute;
-  padding: 1.4cqw;
-  border-radius: 7cqw;
-  background: var(--ink);
-  transform-origin: 50% 100%;
-  animation: pop-up 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
-}
-
-.popup-phone img {
-  border-radius: 5.7cqw;
-}
-
-.popup-phone--front {
-  top: 3cqw;
-  left: 28.5cqw;
-  width: 43cqw;
-}
-
-.popup-phone--left,
-.popup-phone--right {
-  top: 15cqw;
-  width: 34cqw;
-  animation-delay: 0.15s;
-}
-
-.popup-phone--left {
-  left: 15cqw;
-  rotate: -13deg;
-}
-
-.popup-phone--right {
-  right: 15cqw;
-  rotate: 13deg;
-}
-
-@keyframes pop-up {
-  from {
-    transform: translateY(45%) scale(0.8);
-  }
-}
-
-/* Quiz */
-.try-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(28px, 6vw, 88px);
-}
-
-.quiz-buddy {
-  position: absolute;
-  top: 22px;
-  right: 24px;
-  width: 104px;
-}
-
-.quiz .buddy--happy {
-  animation: hop 0.45s ease-out;
-}
-
-.quiz .buddy--oops {
-  animation: wobble 0.4s ease-out;
-}
-
-@keyframes hop {
-  40% {
-    transform: translateY(-22px);
-  }
-}
-
-@keyframes wobble {
-  25% {
-    transform: rotate(-6deg);
-  }
-  75% {
-    transform: rotate(6deg);
-  }
-}
-
-.quiz-card {
-  position: relative;
-  min-height: 470px;
-  padding: 26px clamp(20px, 2.6vw, 32px) 30px;
-  border-radius: 20px;
-  background: var(--paper);
-}
-
-.quiz-meta {
-  display: grid;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.quiz h2 {
-  margin-top: 26px;
-  font-size: clamp(1.4rem, 2.1vw, 1.7rem);
-  line-height: 1.18;
-}
-
-.quiz-choices {
-  display: grid;
-  gap: 10px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.quiz-choices button {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.network-board svg {
   width: 100%;
-  min-height: 56px;
-  padding: 8px 14px;
+  height: auto;
+  overflow: visible;
+}
+
+.network-ring {
+  fill: none;
+  stroke: #d3e2fb;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+
+.cable-line {
+  fill: none;
+  stroke: #b9d1f7;
+  stroke-width: 2;
+  transition:
+    stroke 0.3s,
+    stroke-width 0.3s;
+}
+
+.packet {
+  fill: var(--blue);
+}
+
+.is-active .cable-line {
+  stroke: var(--violet);
+  stroke-width: 3;
+}
+
+.is-active .packet {
+  fill: var(--teal);
+  stroke: var(--violet);
+  stroke-width: 1.5;
+}
+
+.network-hub {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  width: 23%;
+  translate: -50% -50%;
+  animation: arrive 0.6s var(--ease) backwards;
+}
+
+.network-hub img {
+  position: relative;
+  width: 100%;
+  border-radius: 23%;
+}
+
+/* One ring goes out from the logo each time a certification is picked. */
+.network-pulse {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--teal);
+  border-radius: 23%;
+  animation: pulse 0.9s ease-out forwards;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.network-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
   border: 0;
-  border-radius: 12px;
-  background: var(--blue-pale);
-  font-size: 1.125rem;
+  background: none;
+  font-size: 0.875rem;
   font-weight: 600;
-  text-align: left;
+  line-height: 1.2;
+  translate: -50% -32px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.quiz-choices button[data-state="open"]:hover {
-  background: #c6dcff;
+/* The top node carries its name above, clear of its cable. */
+.network-node--top {
+  flex-direction: column-reverse;
+  translate: -50% calc(-100% + 32px);
 }
 
-.quiz-choices button[aria-disabled="true"] {
-  cursor: default;
+@media (hover: hover) {
+  .network-node {
+    cursor: grab;
+  }
+
+  .network-node:active {
+    cursor: grabbing;
+  }
 }
 
-/* Answer-sheet bubbles, filled in once you choose */
-.bubble {
+.network-badge {
   display: grid;
   place-items: center;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  border: 2px solid var(--ink);
+  width: 64px;
+  height: 64px;
+  padding: 10px;
+  border: 2px solid #b9d1f7;
   border-radius: 50%;
-  background: var(--paper);
-  font-size: 0.95rem;
+  background: #fff;
+  transition:
+    border-color 0.25s,
+    scale 0.25s var(--ease);
 }
 
-.quiz-choices button[data-state="right"] {
-  background: var(--teal-pale);
+.network-badge img {
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
 }
 
-[data-state="right"] .bubble {
-  border-color: var(--teal-dark);
-  background: var(--teal-dark);
-  color: #fff;
-}
-
-.quiz-choices button[data-state="wrong"] {
-  background: var(--violet-pale);
-}
-
-[data-state="wrong"] .bubble {
+.network-node:hover .network-badge {
   border-color: var(--violet);
-  background: var(--violet);
-  color: #fff;
 }
 
-.quiz-feedback p {
-  margin-top: 16px;
+.network-node[aria-pressed="true"] {
+  color: var(--violet);
 }
 
-.quiz-hint {
-  color: var(--muted);
+.network-node[aria-pressed="true"] .network-badge {
+  border-color: var(--violet);
+  scale: 1.12;
 }
 
-.quiz-card > .button {
-  width: 100%;
-  margin-top: 16px;
-}
-
-.quiz-done {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 14px;
-  min-height: 410px;
+.network-info {
+  width: min(400px, 100%);
+  min-height: 92px;
+  margin: 6px auto 0;
   text-align: center;
+  animation: swap 0.3s ease-out;
 }
 
-.quiz-done h2 {
-  font-size: clamp(2rem, 3.6vw, 2.8rem);
-}
-
-@media (max-width: 960px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .hero-copy {
-    padding-block: 36px 12px;
-  }
-
-  .popup {
-    width: min(480px, 100%);
-  }
-
-  .try-grid {
-    grid-template-columns: minmax(0, 1fr);
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
 }
 
@@ -336,8 +270,9 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
-    padding: 4px var(--gutter) 28px;
-    background: var(--paper);
+    padding: 4px var(--gutter) 20px;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
   }
 
   .nav.is-open {
@@ -345,18 +280,34 @@
   }
 
   .nav a:not(.app-store-badge) {
-    padding: 12px 0;
-    font-size: 1.25rem;
+    padding: 10px 0;
+    font-size: 1rem;
   }
 
   .nav-badge {
-    height: 48px;
-    margin-top: 12px;
+    height: 44px;
+    margin-top: 8px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 }
 
-@media (max-width: 600px) {
-  .quiz-card {
-    min-height: 0;
+@media (max-width: 480px) {
+  .network-badge {
+    width: 52px;
+    height: 52px;
+    padding: 8px;
+  }
+
+  .network-node {
+    font-size: 0.8125rem;
+    translate: -50% -26px;
+  }
+
+  .network-node--top {
+    translate: -50% calc(-100% + 26px);
   }
 }

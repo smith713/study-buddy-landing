@@ -1,13 +1,22 @@
+import { useState } from "react";
 import { Header } from "./components/Header.jsx";
 import { Hero } from "./components/Hero.jsx";
-import { TryIt } from "./components/TryIt.jsx";
+import { Screens } from "./components/Screens.jsx";
+import { TryQuiz } from "./components/TryQuiz.jsx";
 import { Courses } from "./components/Courses.jsx";
-import { HowItWorks } from "./components/HowItWorks.jsx";
-import { Features } from "./components/Features.jsx";
-import { Download } from "./components/Download.jsx";
+import { Start } from "./components/Start.jsx";
 import { Footer } from "./components/Footer.jsx";
+import { Cable } from "./components/Cable.jsx";
 
 export function App() {
+  const [openCourse, setOpenCourse] = useState(null);
+
+  // The hero network links straight to a course: open its row, then scroll to it.
+  const showCourse = (name) => {
+    setOpenCourse(name);
+    document.getElementById("courses").scrollIntoView();
+  };
+
   return (
     <div id="top">
       <a className="skip-link" href="#main">
@@ -15,12 +24,14 @@ export function App() {
       </a>
       <Header />
       <main id="main">
-        <Hero />
-        <TryIt />
-        <Courses />
-        <HowItWorks />
-        <Features />
-        <Download />
+        <Hero onShowCourse={showCourse} />
+        <div className="wired">
+          <Cable />
+          <Screens />
+          <TryQuiz />
+          <Courses openCourse={openCourse} onToggle={setOpenCourse} />
+          <Start />
+        </div>
       </main>
       <Footer />
     </div>

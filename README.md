@@ -18,10 +18,10 @@ npm run build    # production build in dist/
 | --- | --- |
 | App Store link | `src/config.js` (`APP_STORE_URL`) |
 | Page sections | `src/components/` (one file per section) |
-| Course, feature, how-it-works and quiz text | `src/data/` |
-| Mascot (drawn in code, three moods) | `src/components/Buddy.jsx` |
+| Course, feature and quiz text | `src/data/` |
+| Hero network (logo hub and certification nodes) | `src/components/CertNetwork.jsx` |
 | Styles | `src/styles/` (`base.css` holds colors, fonts and spacing) |
-| Fonts | Gabarito and Atkinson Hyperlegible Next, self-hosted through `@fontsource-variable` |
+| Fonts | Figtree, self-hosted through `@fontsource-variable` |
 | Images | `public/images/` |
 | Support and privacy pages | `public/support.html`, `public/privacy.html` |
 | Email signup | `public/signup.html` (MailerLite form, shown in an iframe) |
