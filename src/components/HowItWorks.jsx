@@ -5,7 +5,7 @@ import { howSlides } from "../data/howItWorks.js";
 function Phone({ slide }) {
   return (
     <div className="phone">
-      <div className="phone-screen">
+      <div className="phone-screen phone-screen--padded">
         <img key={slide.image} src={image(slide.image)} alt={slide.alt} width="860" height="1864" />
       </div>
     </div>

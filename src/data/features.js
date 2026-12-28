@@ -1,49 +1,51 @@
-export const features = [
+/** Features, in two groups. Each shows one full app screen (786 x 1704) captured from the app source. */
+export const featureGroups = [
   {
-    title: "Lessons you can finish",
-    description: "Clear, bite-sized lessons with tappable tech terms, memory aids, and a built-in glossary.",
-    image: "benefit-lesson.jpg",
-    color: "teal",
-    wide: true,
-    alt: "Study Buddy A+ lesson on ports and protocols with underlined tech terms and a Know these by heart callout.",
+    name: "learn",
+    title: "Learn it",
+    features: [
+      {
+        title: "Lessons you can finish",
+        description: "Short lessons that start with what the exam wants. Tap any underlined word to see what it means.",
+        image: "feature-lesson.jpg",
+        alt: "A+ lesson on ports and protocols with a Start here summary, a Know these by heart box, and underlined tech terms.",
+      },
+      {
+        title: "Flashcards by topic",
+        description: "Say it in your own words, then tap to check. Pick one topic or go through them all.",
+        image: "feature-flashcards.jpg",
+        alt: "CCNA flashcard that asks you to explain Router in your own words, with the answer revealed.",
+      },
+      {
+        title: "Cram sheets",
+        description: "One chapter on one page: a memory trick, the key facts, and the traps exams like to set.",
+        image: "feature-reference.jpg",
+        alt: "Azure quick reference for cloud service types with a memory cue for IaaS, PaaS and SaaS.",
+      },
+    ],
   },
   {
-    title: "Quizzes that explain why",
-    description:
-      "Five question types, instant feedback, and an explanation for every answer, so you learn why, not just what.",
-    image: "benefit-feedback.jpg",
-    color: "violet",
-    alt: "A+ practice question about DHCP ports with the correct answer selected and a Correct, here’s why explanation.",
-  },
-  {
-    title: "Practice test day",
-    description:
-      "Rehearse test day with full timed practice exams, including separate A+ Core 1 and Core 2 simulators.",
-    image: "benefit-simulator.jpg",
-    color: "lilac",
-    alt: "Study Buddy full simulator card for the A+ 220-1201 and 220-1202 practice exam with 40 questions in 60 minutes.",
-  },
-  {
-    title: "Know what to study next",
-    description: "Smart Review brings back weak spots, while the mastery map shows progress for every exam domain.",
-    image: "benefit-mastery.jpg",
-    color: "blue",
-    wide: true,
-    alt: "Study Buddy Question mastery card and Mastery map showing A+ domains with mastered and review counts.",
-  },
-  {
-    title: "Flashcards by topic",
-    description: "Flip through flashcards by domain to test yourself before you peek at the answer.",
-    image: "benefit-flashcards.jpg",
-    color: "lilac",
-    wide: true,
-    alt: "Study Buddy A+ flashcard asking to explain SO-DIMM with the answer revealed.",
-  },
-  {
-    title: "Cram sheets",
-    description: "Review a chapter in minutes with memory cues, key facts, and the common traps exams like to test.",
-    image: "benefit-quick-reference.jpg",
-    color: "teal",
-    alt: "Study Buddy quick reference for ports and protocols with a memory cue and chapter essentials.",
+    name: "prove",
+    title: "Prove it",
+    features: [
+      {
+        title: "Quizzes that explain why",
+        description: "Five question types. Right or wrong, you get the reason straight away.",
+        image: "feature-quiz.jpg",
+        alt: "Network+ question about a /26 subnet, answered correctly, with an explanation of how to work it out.",
+      },
+      {
+        title: "Practice test day",
+        description: "A full timed exam with the clock running, so the real one feels familiar. A+ has one for each core.",
+        image: "feature-exam.jpg",
+        alt: "Security+ timed practice exam part way through, with an answer selected and the countdown showing.",
+      },
+      {
+        title: "Know what to study next",
+        description: "See what you’ve mastered in every exam topic. Smart Review brings back the ones you missed.",
+        image: "feature-progress.jpg",
+        alt: "A+ progress screen showing questions explored, mastered and to review, above a mastery map by exam topic.",
+      },
+    ],
   },
 ];
