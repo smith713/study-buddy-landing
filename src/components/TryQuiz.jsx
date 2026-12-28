@@ -45,8 +45,8 @@ export function TryQuiz() {
 
   return (
     <div className="quiz" role="group" aria-label="Try three practice questions">
-      <Buddy key={`${index}-${mood}`} mood={mood} className="quiz-buddy" />
       <div className="quiz-card">
+        <Buddy key={`${index}-${mood}`} mood={mood} className="quiz-buddy" />
         {done ? (
           <div className="quiz-done">
             <h2 ref={headingRef} tabIndex={-1}>
@@ -94,7 +94,7 @@ export function TryQuiz() {
                   <b>{right ? "Correct." : `Not quite. It’s ${item.choices[item.answer]}.`}</b> {item.why}
                 </p>
               ) : (
-                <p className="quiz-hint">Take a guess. You’ll get the reason either way, just like in the app.</p>
+                <p className="quiz-hint">Take a guess. You’ll see why either way.</p>
               )}
             </div>
             {answered && (

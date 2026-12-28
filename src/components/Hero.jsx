@@ -1,32 +1,38 @@
+import { image } from "../config.js";
 import { AppStoreBadge } from "./AppStoreBadge.jsx";
-import { TryQuiz } from "./TryQuiz.jsx";
+import { Buddy } from "./Buddy.jsx";
 
-/** The hero is the top page of an open book, with more pages and the cover showing below it. */
+const screens = [
+  { name: "left", file: "hero-learn.jpg", alt: "A+ lessons screen with course progress" },
+  { name: "right", file: "hero-trend.jpg", alt: "Progress screen with practice exam scores going up over time" },
+  { name: "front", file: "hero-home.jpg", alt: "Home screen with today’s next Security+ lesson" },
+];
+
+/** App screens stand up out of the mascot like a pop-up book. */
 export function Hero() {
   return (
     <section className="hero">
-      <div className="page">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <h1>Your first IT cert starts with one question.</h1>
-            <p className="lead">
-              Study Buddy turns A+, Network+, Security+, CCNA and Azure into short lessons and quick quizzes. Fit one in
-              between classes, on the bus, or before practice.
-            </p>
-            <AppStoreBadge size="lg" />
-            <p className="hero-note">
-              Free to download for iPhone and iPad, with a free preview of every course. Unlock a full course with a
-              one-time purchase.
-            </p>
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <h1>The study buddy for your first IT cert</h1>
+          <p className="lead">
+            Short lessons, quick quizzes and practice exams for A+, Network+, Security+, CCNA and Azure. Made to fit
+            between classes, on the bus, or before practice.
+          </p>
+          <AppStoreBadge size="lg" />
+          <p className="hero-note">Free to download for iPhone and iPad. Try any course before you buy.</p>
+        </div>
+        <div className="popup">
+          <div className="popup-stage">
+            {screens.map((screen) => (
+              <div key={screen.name} className={`popup-phone popup-phone--${screen.name}`}>
+                <img src={image(screen.file)} alt={screen.alt} width="786" height="1704" />
+              </div>
+            ))}
+            <Buddy />
           </div>
-          <TryQuiz />
         </div>
       </div>
-      <svg className="page-edge" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0H1440V96C1130 78 860 96 720 190C580 96 310 78 0 96Z" fill="#5B3FD6" />
-        <path d="M0 0H1440V64C1130 46 860 64 720 158C580 64 310 46 0 64Z" fill="#65A6FF" />
-        <path d="M0 0H1440V32C1130 14 860 32 720 126C580 32 310 14 0 32Z" fill="#5EEAD4" />
-      </svg>
     </section>
   );
 }

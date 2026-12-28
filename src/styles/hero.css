@@ -56,58 +56,118 @@
   background: none;
 }
 
-/* The hero is the top page of an open book, the same shape as the mascot. */
-.page {
-  padding-block: clamp(32px, 4vw, 56px) clamp(16px, 2vw, 24px);
-  background: var(--teal);
-}
-
-.page-edge {
-  width: 100%;
-  height: clamp(64px, 9vw, 130px);
-  margin-top: -1px;
+.hero {
+  overflow: hidden;
+  background: var(--blue-pale);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(40px, 6vw, 88px);
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.hero-copy {
+  padding-block: 40px;
 }
 
 .hero h1 {
-  font-size: clamp(2.7rem, 6.2vw, 5.1rem);
+  font-size: clamp(2.7rem, 5.6vw, 4.7rem);
   font-weight: 900;
-  line-height: 0.98;
+  line-height: 1;
   letter-spacing: -0.025em;
 }
 
 .hero .lead {
-  max-width: 34em;
-  margin-top: 24px;
+  max-width: 32em;
+  margin-top: 22px;
 }
 
 .hero .app-store-badge {
-  margin-top: 32px;
+  margin-top: 30px;
 }
 
 .hero-note {
-  max-width: 32em;
-  margin-top: 16px;
+  margin-top: 14px;
+}
+
+/* Pop-up book. Everything is sized in cqw, so the whole picture scales as one. */
+.popup {
+  container-type: inline-size;
+  align-self: end;
+  width: min(600px, 100%);
+  margin-inline: auto;
+}
+
+.popup-stage {
+  position: relative;
+  height: 112cqw;
+}
+
+.popup .buddy {
+  position: absolute;
+  bottom: -2.4cqw;
+  left: 11cqw;
+  width: 78cqw;
+  max-width: none;
+}
+
+.popup-phone {
+  position: absolute;
+  padding: 1.4cqw;
+  border-radius: 7cqw;
+  background: var(--ink);
+  transform-origin: 50% 100%;
+  animation: pop-up 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+}
+
+.popup-phone img {
+  border-radius: 5.7cqw;
+}
+
+.popup-phone--front {
+  top: 3cqw;
+  left: 28.5cqw;
+  width: 43cqw;
+}
+
+.popup-phone--left,
+.popup-phone--right {
+  top: 15cqw;
+  width: 34cqw;
+  animation-delay: 0.15s;
+}
+
+.popup-phone--left {
+  left: 15cqw;
+  rotate: -13deg;
+}
+
+.popup-phone--right {
+  right: 15cqw;
+  rotate: 13deg;
+}
+
+@keyframes pop-up {
+  from {
+    transform: translateY(45%) scale(0.8);
+  }
 }
 
 /* Quiz */
-.quiz {
-  position: relative;
-  padding-top: 118px;
+.try-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 88px);
 }
 
 .quiz-buddy {
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: 184px;
-  margin-left: -92px;
+  top: 22px;
+  right: 24px;
+  width: 104px;
 }
 
 .quiz .buddy--happy {
@@ -135,22 +195,20 @@
 
 .quiz-card {
   position: relative;
-  min-height: 536px;
+  min-height: 470px;
   padding: 26px clamp(20px, 2.6vw, 32px) 30px;
   border-radius: 20px;
   background: var(--paper);
 }
 
 .quiz-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
+  display: grid;
   color: var(--muted);
   font-weight: 600;
 }
 
 .quiz h2 {
-  margin-top: 12px;
+  margin-top: 26px;
   font-size: clamp(1.4rem, 2.1vw, 1.7rem);
   line-height: 1.18;
 }
@@ -237,7 +295,7 @@
   justify-items: center;
   align-content: center;
   gap: 14px;
-  min-height: 480px;
+  min-height: 410px;
   text-align: center;
 }
 
@@ -248,11 +306,19 @@
 @media (max-width: 960px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
-  .quiz {
-    width: min(520px, 100%);
-    margin-inline: auto;
+  .hero-copy {
+    padding-block: 36px 12px;
+  }
+
+  .popup {
+    width: min(480px, 100%);
+  }
+
+  .try-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

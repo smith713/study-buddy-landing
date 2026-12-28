@@ -1,5 +1,6 @@
 import { Header } from "./components/Header.jsx";
 import { Hero } from "./components/Hero.jsx";
+import { TryIt } from "./components/TryIt.jsx";
 import { Courses } from "./components/Courses.jsx";
 import { HowItWorks } from "./components/HowItWorks.jsx";
 import { Features } from "./components/Features.jsx";
@@ -15,6 +16,7 @@ export function App() {
       <Header />
       <main id="main">
         <Hero />
+        <TryIt />
         <Courses />
         <HowItWorks />
         <Features />

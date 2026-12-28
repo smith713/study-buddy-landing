@@ -116,6 +116,10 @@ h2:focus {
   background: var(--blue-pale);
 }
 
+.section--teal {
+  background: var(--teal);
+}
+
 .section--violet {
   background: var(--violet);
   color: var(--paper);
