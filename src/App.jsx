@@ -6,6 +6,7 @@ import { TryQuiz } from "./components/TryQuiz.jsx";
 import { Courses } from "./components/Courses.jsx";
 import { Start } from "./components/Start.jsx";
 import { Footer } from "./components/Footer.jsx";
+import { BackToTop } from "./components/BackToTop.jsx";
 import { Cable } from "./components/Cable.jsx";
 
 export function App() {
@@ -34,6 +35,7 @@ export function App() {
         </div>
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 }

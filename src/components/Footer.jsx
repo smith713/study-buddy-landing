@@ -5,23 +5,19 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-top">
-          <Logo />
-          <nav className="footer-links" aria-label="Footer">
-            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
-              App Store
-            </a>
-            <a href={asset("privacy.html")}>Privacy</a>
-            <a href={asset("support.html")}>Support</a>
-          </nav>
-        </div>
-        <div className="footer-legal">
-          <p>© {new Date().getFullYear()} Study Buddy by Latoyya Smith. Made in Houston, Texas.</p>
-          <p>
-            Apple, App Store, iPhone and iPad are trademarks of Apple Inc. Certification names are trademarks of their
-            owners. Study Buddy is not affiliated with or endorsed by these companies.
-          </p>
-        </div>
+        <Logo />
+        <nav className="footer-links" aria-label="Footer">
+          <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
+            App Store
+          </a>
+          <a href={asset("privacy.html")}>Privacy</a>
+          <a href={asset("support.html")}>Support</a>
+        </nav>
+        <p>© {new Date().getFullYear()} Study Buddy. Created by Latoyya Smith.</p>
+        <p>
+          Study Buddy is an independent study app, not affiliated with or endorsed by Apple, CompTIA, Cisco or Microsoft.
+          Their names and badges are their own trademarks.
+        </p>
       </div>
     </footer>
   );
