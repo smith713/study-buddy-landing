@@ -3,7 +3,7 @@ export const courses = [
     name: "CompTIA A+",
     short: "A+",
     line: "is the usual first step: phones, laptops, Windows and fixing what breaks.",
-    label: "IT support",
+    label: "IT support, 220-1201 and 220-1202",
     badge: "cert-a-plus.png",
     overview:
       "A+ covers the foundations of supporting computers and users. Earning the certification requires passing both Core 1 and Core 2.",
@@ -19,7 +19,7 @@ export const courses = [
     name: "CompTIA Network+",
     short: "Network+",
     line: "explains how devices connect, from home Wi-Fi to whole offices.",
-    label: "Networking",
+    label: "Networking, exam N10-009",
     badge: "cert-network-plus.png",
     overview:
       "Network+ focuses on the knowledge needed to configure, maintain, and troubleshoot networks across different technologies.",
@@ -35,7 +35,7 @@ export const courses = [
     name: "CompTIA Security+",
     short: "Security+",
     line: "is about spotting attacks and keeping people’s data safe.",
-    label: "Cybersecurity",
+    label: "Cybersecurity, exam SY0-801",
     badge: "cert-security-plus.png",
     overview:
       "Security+ assesses foundational skills used to protect systems, identify threats, and manage security risks.",

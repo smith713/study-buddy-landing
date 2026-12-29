@@ -11,8 +11,8 @@ export function Hero({ onShowCourse }) {
             <span>One Short Lesson at a Time</span>
           </h1>
           <p className="lead">
-            Lessons, quizzes and timed practice exams for five popular certs. Made to fit between classes or on the bus
-            home.
+            Short lessons, flashcards and practice tests for CompTIA A+, Network+, Security+, Cisco CCNA and Azure AZ-900.
+            Made to fit between classes or on the bus home.
           </p>
           <AppStoreBadge size="lg" />
         </div>
