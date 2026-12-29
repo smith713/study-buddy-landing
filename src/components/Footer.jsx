@@ -13,7 +13,7 @@ export function Footer() {
           <a href={asset("privacy.html")}>Privacy</a>
           <a href={asset("support.html")}>Support</a>
         </nav>
-        <p>© {new Date().getFullYear()} Study Buddy. Created by Latoyya Smith.</p>
+        <p>© {new Date().getFullYear()} Study Buddy</p>
         <p>
           Study Buddy is an independent study app, not affiliated with or endorsed by Apple, CompTIA, Cisco or Microsoft.
           Their names and badges are their own trademarks.
