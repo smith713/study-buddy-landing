@@ -15,7 +15,6 @@ export function Hero({ onShowCourse }) {
             home.
           </p>
           <AppStoreBadge size="lg" />
-          <p className="hero-note">Free on iPhone and iPad. Try any course before you buy.</p>
         </div>
         <CertNetwork onShowCourse={onShowCourse} />
       </div>
