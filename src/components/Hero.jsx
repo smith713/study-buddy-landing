@@ -5,8 +5,11 @@ export function Hero({ onShowCourse }) {
   return (
     <section className="hero">
       <div className="container hero-grid">
-        <div>
-          <h1>Study for Your First IT Certification, One Short Lesson at a Time</h1>
+        <div className="hero-text">
+          <h1>
+            <span>Study for Your First IT Certification, </span>
+            <span>One Short Lesson at a Time</span>
+          </h1>
           <p className="lead">
             Lessons, quizzes and timed practice exams for five popular certs. Made to fit between classes or on the bus
             home.
